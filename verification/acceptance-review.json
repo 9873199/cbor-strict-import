@@ -1,0 +1,23 @@
+{
+  "uid": 12847,
+  "score": 3,
+  "pure_regression": {
+    "passed": 375,
+    "skipped": 354
+  },
+  "native_regression": {
+    "passed": 719,
+    "failed": 10
+  },
+  "initial_native_regression": {
+    "passed": 662,
+    "failed": 0
+  },
+  "independent_strict_cases": {
+    "pure_passed": 30,
+    "native_passed": 30
+  },
+  "root_cause": "The module initializer replaces the shared Python decoder value types with C value types, while Python encoder dispatch remains registered for Python types. Legacy Python codec round trips now error or encode simple values as arrays.",
+  "process_gap": "The C-present matrix was skipped in the model environment, leaving compatibility with the real extension untested.",
+  "source_unchanged": true
+}

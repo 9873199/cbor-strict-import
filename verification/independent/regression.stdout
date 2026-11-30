@@ -1,0 +1,25 @@
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [  9%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 19%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 29%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 39%]
+sssssssssssssssssssssssssssssssssss..................................... [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................................................ [ 79%]
+.......................................................................s [ 88%]
+........ssssssss....ssss...sss.s.s.s.s.s.s.s.s.s.s.s.s.s.s.....s........ [ 98%]
+.........                                                                [100%]
+============================== warnings summary ===============================
+tests/test_tool.py::test_stdin
+tests/test_tool.py::test_stdout
+tests/test_tool.py::test_readfrom
+tests/test_tool.py::test_b64
+tests/test_tool.py::test_stream
+tests/test_tool.py::test_embed_bytes
+tests/test_tool.py::test_dtypes_from_file
+tests/test_tool.py::test_ignore_tag
+  D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12847\replay-source\cbor2\tool.py:136: PendingDeprecationWarning: FileType is deprecated. Simply open files after parsing arguments.
+    type=argparse.FileType("rb"),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+375 passed, 354 skipped, 8 warnings in 5.57s
