@@ -23,6 +23,52 @@ Serializing and deserializing with cbor2 is pretty straightforward::
 
 Some data types, however, require extra considerations, as detailed below.
 
+Strict decoding
+---------------
+
+When CBOR data comes from an untrusted source (for example, a signed declaration
+that is verified after parsing), use :func:`strict_loads` or :func:`strict_load`.
+Strict decoding always uses the pure Python decoder, even when the optional C
+extension is installed, and rejects ambiguous or resource-exhausting input before
+it is turned into a dictionary:
+
+* duplicate keys in any map, including different encodings of the same value
+  and keys that compare equal under Python semantics (``1``, ``True`` and
+  ``1.0``)
+* unstable keys such as NaN
+* CBOR shared value references (tags 28 and 29), so decoded values cannot
+  alias each other or form cycles
+* nesting deeper than ``max_depth``, more than ``max_container_items`` items in
+  a single array or map, or more than ``max_string_bytes`` cumulative text and
+  byte string payload bytes
+
+The limits can be passed directly or collected in a
+:class:`~cbor2.StrictDecodeConfig`::
+
+    from cbor2 import strict_loads
+
+    value = strict_loads(data, max_depth=32, max_container_items=1000,
+                         max_string_bytes=1_000_000)
+
+Declared lengths are checked against the limits before the corresponding
+payload is read, so a large declared length cannot force an allocation first.
+User ``object_hook`` and ``tag_hook`` callbacks are only invoked after their
+own container has passed validation, and a callback cannot use
+``decode_from_bytes()`` to obtain an unbudgeted nested decode.
+
+Trailing data
+-------------
+
+The legacy :func:`loads` function decodes only the first CBOR data item and
+ignores any trailing bytes. :func:`load` similarly decodes one item and leaves
+any trailing bytes unread in the stream. Neither function reports a second
+concatenated object.
+
+:func:`strict_loads` and :func:`strict_load` reject trailing data by default,
+so a second concatenated object is never silently discarded. Pass
+``allow_trailing=True`` if you explicitly want the legacy single-item behavior
+(for :func:`strict_load`, the trailing bytes are then left unread).
+
 Date/time handling
 ------------------
 

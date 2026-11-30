@@ -5,6 +5,17 @@ Version history
 
 This library adheres to `Semantic Versioning <http://semver.org/>`_.
 
+**UNRELEASED**
+
+- Added the opt-in :func:`strict_load` / :func:`strict_loads` entry points,
+  :class:`StrictCBORDecoder` and :class:`StrictDecodeConfig`. Strict decoding
+  rejects duplicate and unstable map keys, CBOR shared value references, and
+  inputs exceeding configurable depth, per-container item, or cumulative
+  string byte limits. These entry points always use the pure Python decoder.
+- Documented that :func:`load` decodes one item and leaves trailing bytes
+  unread, and that :func:`loads` decodes one item and ignores trailing bytes.
+  The strict entry points reject trailing data by default.
+
 **5.6.5** (2024-10-09)
 
 - Published binary wheels for Python 3.13

@@ -14,7 +14,11 @@ Decoding
 
 .. autofunction:: cbor2.loads
 .. autofunction:: cbor2.load
+.. autofunction:: cbor2.strict_loads
+.. autofunction:: cbor2.strict_load
 .. autoclass:: cbor2.CBORDecoder
+.. autoclass:: cbor2.StrictCBORDecoder
+.. autoclass:: cbor2.StrictDecodeConfig
 
 Types
 -----

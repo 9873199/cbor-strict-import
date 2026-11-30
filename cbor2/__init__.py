@@ -1,8 +1,12 @@
 from typing import Any
 
 from ._decoder import CBORDecoder as CBORDecoder
+from ._decoder import StrictCBORDecoder as StrictCBORDecoder
+from ._decoder import StrictDecodeConfig as StrictDecodeConfig
 from ._decoder import load as load
 from ._decoder import loads as loads
+from ._decoder import strict_load as strict_load
+from ._decoder import strict_loads as strict_loads
 from ._encoder import CBOREncoder as CBOREncoder
 from ._encoder import dump as dump
 from ._encoder import dumps as dumps
@@ -81,3 +85,23 @@ else:
 
     _init_cbor2()
     del _init_cbor2
+
+    # The strict entry points deliberately stay in Python. Keep the runtime
+    # value and exception types they construct consistent with the rest of the
+    # package when the C extension is available.
+    import _cbor2 as _c_impl
+
+    from . import _decoder as _py_decoder
+
+    _py_decoder.CBORDecodeError = _c_impl.CBORDecodeError
+    _py_decoder.CBORDecodeValueError = _c_impl.CBORDecodeValueError
+    _py_decoder.CBORDecodeEOF = _c_impl.CBORDecodeEOF
+    _py_decoder.StrictCBORDecoder._tag_type = _c_impl.CBORTag
+    _py_decoder.StrictCBORDecoder._simple_value_type = _c_impl.CBORSimpleValue
+    _py_decoder.StrictCBORDecoder._undefined = _c_impl.undefined
+    _py_decoder.StrictCBORDecoder._break_marker = _c_impl.break_marker
+    StrictCBORDecoder = _py_decoder.StrictCBORDecoder
+    StrictDecodeConfig = _py_decoder.StrictDecodeConfig
+    strict_load = _py_decoder.strict_load
+    strict_loads = _py_decoder.strict_loads
+    del _c_impl, _py_decoder
