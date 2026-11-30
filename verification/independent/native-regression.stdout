@@ -1,0 +1,3977 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+........................................................................ [ 49%]
+........................................................................ [ 59%]
+........................................................................ [ 69%]
+........................................FFFFFF........................F. [ 79%]
+.......F.................................F....F......................... [ 88%]
+........................................................................ [ 98%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+_______________________ test_special[python-undefined] ________________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+special_values = (undefined, 'f7')
+
+    def test_special(impl, special_values):
+        value, expected = special_values
+        expected = unhexlify(expected)
+>       assert impl.dumps(value) == expected
+               ^^^^^^^^^^^^^^^^^
+
+tests\test_encoder.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+cbor2\_encoder.py:746: in dumps
+    ).encode(obj)
+      ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D1805A5120>
+obj = undefined
+
+    def encode(self, obj: Any) -> None:
+        """
+        Encode the given object using CBOR.
+    
+        :param obj:
+            the object to encode
+        """
+        obj_type = obj.__class__
+        encoder = self._encoders.get(obj_type) or self._find_encoder(obj_type) or self._default
+        if not encoder:
+>           raise CBOREncodeTypeError(f"cannot serialize type {obj_type.__name__}")
+E           cbor2._types.CBOREncodeTypeError: cannot serialize type undefined_type
+
+cbor2\_encoder.py:311: CBOREncodeTypeError
+__________________ test_simple_value[python-simple_values0] ___________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+simple_values = (CBORSimpleValue(value=0), 'e0')
+
+    def test_simple_value(impl, simple_values):
+        value, expected = simple_values
+        expected = unhexlify(expected)
+>       assert impl.dumps(value) == expected
+E       AssertionError: assert b'\x81\x00' == b'\xe0'
+E         
+E         At index 0 diff: b'\x81' != b'\xe0'
+E         Use -v to get more diff
+
+tests\test_encoder.py:210: AssertionError
+__________________ test_simple_value[python-simple_values1] ___________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+simple_values = (CBORSimpleValue(value=2), 'e2')
+
+    def test_simple_value(impl, simple_values):
+        value, expected = simple_values
+        expected = unhexlify(expected)
+>       assert impl.dumps(value) == expected
+E       AssertionError: assert b'\x81\x02' == b'\xe2'
+E         
+E         At index 0 diff: b'\x81' != b'\xe2'
+E         Use -v to get more diff
+
+tests\test_encoder.py:210: AssertionError
+__________________ test_simple_value[python-simple_values2] ___________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+simple_values = (CBORSimpleValue(value=23), 'f7')
+
+    def test_simple_value(impl, simple_values):
+        value, expected = simple_values
+        expected = unhexlify(expected)
+>       assert impl.dumps(value) == expected
+E       AssertionError: assert b'\x81\x17' == b'\xf7'
+E         
+E         At index 0 diff: b'\x81' != b'\xf7'
+E         Use -v to get more diff
+
+tests\test_encoder.py:210: AssertionError
+__________________ test_simple_value[python-simple_values3] ___________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+simple_values = (CBORSimpleValue(value=32), 'f820')
+
+    def test_simple_value(impl, simple_values):
+        value, expected = simple_values
+        expected = unhexlify(expected)
+>       assert impl.dumps(value) == expected
+E       AssertionError: assert b'\x81\x18 ' == b'\xf8 '
+E         
+E         At index 0 diff: b'\x81' != b'\xf8'
+E         Use -v to get more diff
+
+tests\test_encoder.py:210: AssertionError
+_______________________ test_simple_val_as_key[python] ________________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+
+    def test_simple_val_as_key(impl):
+        payload = {impl.CBORSimpleValue(99): 1}
+        result = impl.dumps(payload)
+>       assert result == unhexlify("A1F86301")
+E       AssertionError: assert b'\xa1\x81\x18c\x01' == b'\xa1\xf8c\x01'
+E         
+E         At index 1 diff: b'\x81' != b'\xf8'
+E         Use -v to get more diff
+
+tests\test_encoder.py:216: AssertionError
+___________________________ test_custom_tag[python] ___________________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+
+    def test_custom_tag(impl):
+        expected = unhexlify("d917706548656c6c6f")
+>       assert impl.dumps(impl.CBORTag(6000, "Hello")) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_encoder.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+cbor2\_encoder.py:746: in dumps
+    ).encode(obj)
+      ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B59EA0>
+obj = CBORTag(6000, 'Hello')
+
+    def encode(self, obj: Any) -> None:
+        """
+        Encode the given object using CBOR.
+    
+        :param obj:
+            the object to encode
+        """
+        obj_type = obj.__class__
+        encoder = self._encoders.get(obj_type) or self._find_encoder(obj_type) or self._default
+        if not encoder:
+>           raise CBOREncodeTypeError(f"cannot serialize type {obj_type.__name__}")
+E           cbor2._types.CBOREncodeTypeError: cannot serialize type CBORTag
+
+cbor2\_encoder.py:311: CBOREncodeTypeError
+_________________________ test_default_cyclic[python] _________________________
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = <tests.test_encoder.test_default_cyclic.<locals>.DummyType object at 0x000001D1808EFE00>
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316647424
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = <tests.test_encoder.test_default_cyclic.<locals>.DummyType object at 0x000001D180BD1E50>
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999319670352
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317338144
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'C\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317338528
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'DC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342752
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'EDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317339248
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'FEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340976
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'GFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317339344
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'HGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317339392
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'IHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317347072
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'JIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317339488
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'KJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317347024
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'LKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317352016
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'MLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351536
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'NMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340400
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'ONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317345440
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'PONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317345584
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'QPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317345392
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'RQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351728
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'SRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317346400
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'TSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351104
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'UTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317339440
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'VUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340064
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317346352
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351152
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340208
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340880
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340496
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351632
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317346256
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341312
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340928
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340352
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340832
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341072
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341024
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317340160
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342272
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341264
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341408
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342416
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342368
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317343088
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341696
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341456
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342128
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341840
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317343280
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317344384
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342320
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317341936
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317342896
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317343424
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317344192
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317346832
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317348848
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317348992
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317349232
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317349808
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317350720
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317349424
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317346496
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317350048
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351872
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317346592
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317351392
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317338912
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317352304
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999317345344
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669760
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668944
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676528
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676864
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676672
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678496
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677056
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677008
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679168
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679552
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316680416
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678832
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679504
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678640
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666592
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666016
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666976
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316664720
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665152
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316664432
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfXdXbX`X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316670432
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXjXhXfX...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316664480
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpXnXlXj...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677200
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXtXrXpX...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667648
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzXxXvXt...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668704
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~X|XzX...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668176
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\x80X~...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674416
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\x82X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674608
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\x84X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676480
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\x86X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669712
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\x88X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673072
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\x8aX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675376
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\x8cX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671440
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\x8eX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674032
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\x90X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316680464
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\x92X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669136
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\x94X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667456
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\x96X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667600
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\x98X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672448
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\x9aX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672112
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\x9cX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671968
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\x9eX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672544
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\xa0X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672832
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\xa2X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673552
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\xa4X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674992
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\xa6X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675136
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\xa8X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676144
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\xaaX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678256
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\xacX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679024
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\xaeX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679744
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\xb0X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679936
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\xb2X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679984
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\xb4X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316680176
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\xb6X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665584
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\xb8X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666688
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\xbaX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665248
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\xbcX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666112
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\xbeX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665440
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\xc0X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665536
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\xc2X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665824
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\xc4X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674848
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\xc6X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673936
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\xc8X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674752
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\xcaX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676576
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\xccX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679456
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\xceX\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667408
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\xd0X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671776
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\xd2X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674176
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\xd4X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671104
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\xd6X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671392
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\xdaX\xd8X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674128
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xdeX\xdcX\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675328
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2X\xe0X\xd...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666400
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\xe4X\xe2...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316680320
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe8X\xe6X\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671152
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xecX\xeaX\xe...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671584
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X\xeeX\xec...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672352
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\xf2X\xf0X...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671872
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\xf6X\xf4X\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672016
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xfaX\xf8X\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672592
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfeX\xfcX\xf...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674080
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x00X\xfe...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674512
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\x01\x0...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675856
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x01\x03Y\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677152
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x06Y\x0...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676624
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY\x01\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669232
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\x01\tY...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676432
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01\x0cY\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676912
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0fY\x01...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677104
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\x01\x0...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316680032
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01\x12Y\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316680512
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x15Y\x01...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679408
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\x01\x1...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672736
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01\x18Y\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678976
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1bY\x01...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678544
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\x01\x1...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316664672
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01\x1eY\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665344
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01!Y\x01...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316665008
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01$Y\x01...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678160
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\'Y\x01...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668848
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*Y\x01\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675952
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-Y\x01*...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678688
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010Y\x01-...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679648
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013Y\x010...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667936
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016Y\x013...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668416
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019Y\x016...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672256
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<Y\x019...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669088
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?Y\x01<...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675520
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01BY\x01?...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668128
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01EY\x01B...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671344
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01HY\x01E...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673216
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01KY\x01H...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675040
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01NY\x01K...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668320
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x01QY\x01N...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671488
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01WY\x01TY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316670480
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x01ZY\x01W...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671824
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`Y\x01]Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675232
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x01cY\x01`...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675712
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01iY\x01fY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679840
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x01lY\x01i...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679072
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01rY\x01oY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672400
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x01uY\x01r...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672688
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{Y\x01xY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676336
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x01~Y\x01{...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678208
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x01\x81Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676384
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x01\x84Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316678400
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x01\x87Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669952
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x01\x8aY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677296
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x01\x8dY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679264
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x01\x90Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666160
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x01\x93Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666064
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x01\x96Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316670336
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x01\x99Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316666880
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x01\x9cY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667888
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x01\x9fY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673120
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x01\xa2Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672880
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x01\xa5Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675184
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x01\xa8Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675088
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x01\xabY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316675424
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x01\xaeY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677824
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x01\xb1Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316677584
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x01\xb4Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671296
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x01\xb7Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316672160
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x01\xbaY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673024
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x01\xbdY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667792
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x01\xc0Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668464
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x01\xc3Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667744
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x01\xc6Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671920
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x01\xc9Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316671632
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x01\xccY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674272
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x01\xcfY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674560
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x01\xd2Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668608
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x01\xd5Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668896
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x01\xd8Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316676240
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x01\xdbY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316679696
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x01\xdeY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668272
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x01\xe1Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669664
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x01\xe4Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673408
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x01\xe7Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673984
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x01\xeaY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316670144
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x01\xedY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673696
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x01\xf0Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316673312
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x01\xf3Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316674368
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x01\xf6Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669040
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x01\xf9Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668800
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x01\xfcY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667072
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\xffY\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667984
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02 Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02Y\x01\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667216
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02#Y\x02 Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02\x02...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667360
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02&Y\x02#Y\x02 Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316669856
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02)Y\x02&Y\x02#Y\x02 Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316667312
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+encoder = <function test_default_cyclic.<locals>.default_encoder at 0x000001D1809F9220>
+value = CBORTag(3000, b'Y\x02,Y\x02)Y\x02&Y\x02#Y\x02 Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08...^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00')
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999316668032
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+
+    def test_default_cyclic(impl):
+        class DummyType:
+            def __init__(self, value=None):
+                self.value = value
+    
+        @shareable_encoder
+        def default_encoder(encoder, value):
+            state = encoder.encode_to_bytes(value.value)
+            encoder.encode(impl.CBORTag(3000, state))
+    
+        expected = unhexlify("D81CD90BB849D81CD90BB843D81D00")
+        obj = DummyType()
+        obj2 = DummyType(obj)
+        obj.value = obj2
+>       serialized = impl.dumps(obj, value_sharing=True, default=default_encoder)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_encoder.py:479: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+cbor2\_encoder.py:746: in dumps
+    ).encode(obj)
+      ^^^^^^^^^^^
+cbor2\_encoder.py:313: in encode
+    encoder(self, obj)
+cbor2\_encoder.py:57: in wrapper
+    encoder.encode_shared(func, value)
+cbor2\_encoder.py:350: in encode_shared
+    encoder(self, value)
+tests\test_encoder.py:472: in default_encoder
+    state = encoder.encode_to_bytes(value.value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cbor2\_encoder.py:326: in encode_to_bytes
+    self.encode(obj)
+cbor2\_encoder.py:313: in encode
+    encoder(self, obj)
+cbor2\_encoder.py:57: in wrapper
+    encoder.encode_shared(func, value)
+cbor2\_encoder.py:350: in encode_shared
+    encoder(self, value)
+tests\test_encoder.py:473: in default_encoder
+    encoder.encode(impl.CBORTag(3000, state))
+cbor2\_encoder.py:313: in encode
+    encoder(self, obj)
+cbor2\_encoder.py:57: in wrapper
+    encoder.encode_shared(func, value)
+cbor2\_encoder.py:350: in encode_shared
+    encoder(self, value)
+tests\test_encoder.py:473: in default_encoder
+    encoder.encode(impl.CBORTag(3000, state))
+cbor2\_encoder.py:313: in encode
+    encoder(self, obj)
+cbor2\_encoder.py:57: in wrapper
+    encoder.encode_shared(func, value)
+cbor2\_encoder.py:350: in encode_shared
+    encoder(self, value)
+tests\test_encoder.py:472: in default_encoder
+    state = encoder.encode_to_bytes(value.value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B760>
+obj = b'Y\x02,Y\x02)Y\x02&Y\x02#Y\x02 Y\x02\x1dY\x02\x1aY\x02\x17Y\x02\x14Y\x02\x11Y\x02\x0eY\x02\x0bY\x02\x08Y\x02\x05Y\x02...X^X\\XZXXXVXTXRXPXNXLXJXHXFXDXBX@X>X<X:X8X6X4X2X0X.X,X*X(X&X$X"X X\x1eX\x1cX\x1aX\x18WVUTSRQPONMLKJIHGFEDC\xd8\x1d\x00'
+
+    def encode_to_bytes(self, obj: Any) -> bytes:
+        """
+        Encode the given object to a byte buffer and return its value as bytes.
+    
+        This method was intended to be used from the ``default`` hook when an
+        object needs to be encoded separately from the rest but while still
+        taking advantage of the shared value registry.
+        """
+        with BytesIO() as fp:
+            old_fp = self.fp
+>           self.fp = fp
+            ^^^^^^^
+E           RecursionError: maximum recursion depth exceeded
+
+cbor2\_encoder.py:325: RecursionError
+!!! Recursion error detected, but the origin of the recursion could not be located.
+  Displaying first and last 10 stack frames out of 968.
+  Pass `--full-trace` to see all frames.
+____________________ test_encode_stringrefs_array[python] _____________________
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5AF80>
+encoder = <function CBOREncoder.encode_array at 0x000001D1FFB62770>
+value = ['aaaa', CBORTag(25, 0), 'bbbb', CBORTag(25, 0), CBORTag(25, 1)]
+
+    def encode_shared(self, encoder: Callable[[CBOREncoder, Any], Any], value: Any) -> None:
+        value_id = id(value)
+        try:
+>           index = self._shared_containers[id(value)][1]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1999322068096
+
+cbor2\_encoder.py:341: KeyError
+
+During handling of the above exception, another exception occurred:
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+
+    def test_encode_stringrefs_array(impl):
+        value = ["aaaa", "aaaa", "bbbb", "aaaa", "bbbb"]
+        equivalent = [
+            "aaaa",
+            impl.CBORTag(25, 0),
+            "bbbb",
+            impl.CBORTag(25, 0),
+            impl.CBORTag(25, 1),
+        ]
+>       assert impl.dumps(value, string_referencing=True) == b"\xd9\x01\x00" + impl.dumps(equivalent)
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_encoder.py:619: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+cbor2\_encoder.py:746: in dumps
+    ).encode(obj)
+      ^^^^^^^^^^^
+cbor2\_encoder.py:313: in encode
+    encoder(self, obj)
+cbor2\_encoder.py:93: in wrapper
+    encoder.encode_container(func, value)
+cbor2\_encoder.py:336: in encode_container
+    self.encode_shared(encoder, value)
+cbor2\_encoder.py:354: in encode_shared
+    encoder(self, value)
+cbor2\_encoder.py:451: in encode_array
+    self.encode(item)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5AF80>
+obj = CBORTag(25, 0)
+
+    def encode(self, obj: Any) -> None:
+        """
+        Encode the given object using CBOR.
+    
+        :param obj:
+            the object to encode
+        """
+        obj_type = obj.__class__
+        encoder = self._encoders.get(obj_type) or self._find_encoder(obj_type) or self._default
+        if not encoder:
+>           raise CBOREncodeTypeError(f"cannot serialize type {obj_type.__name__}")
+E           cbor2._types.CBOREncodeTypeError: cannot serialize type CBORTag
+
+cbor2\_encoder.py:311: CBOREncodeTypeError
+__________________________ test_largest_tag[python] ___________________________
+
+impl = <tests.conftest.Module object at 0x000001D1803ABE00>
+
+    def test_largest_tag(impl):
+        expected = unhexlify("dbffffffffffffffff6176")
+>       assert impl.dumps(impl.CBORTag(2**64 - 1, "v")) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_encoder.py:647: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+cbor2\_encoder.py:746: in dumps
+    ).encode(obj)
+      ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <cbor2._encoder.CBOREncoder object at 0x000001D180B5B0A0>
+obj = CBORTag(18446744073709551615, 'v')
+
+    def encode(self, obj: Any) -> None:
+        """
+        Encode the given object using CBOR.
+    
+        :param obj:
+            the object to encode
+        """
+        obj_type = obj.__class__
+        encoder = self._encoders.get(obj_type) or self._find_encoder(obj_type) or self._default
+        if not encoder:
+>           raise CBOREncodeTypeError(f"cannot serialize type {obj_type.__name__}")
+E           cbor2._types.CBOREncodeTypeError: cannot serialize type CBORTag
+
+cbor2\_encoder.py:311: CBOREncodeTypeError
+============================== warnings summary ===============================
+tests/test_tool.py::test_stdin
+tests/test_tool.py::test_stdout
+tests/test_tool.py::test_readfrom
+tests/test_tool.py::test_b64
+tests/test_tool.py::test_stream
+tests/test_tool.py::test_embed_bytes
+tests/test_tool.py::test_dtypes_from_file
+tests/test_tool.py::test_ignore_tag
+  D:\hc\userFeedback\cache\complete-selected21-20261201-r1\evaluation\12847\replay-source\cbor2\tool.py:136: PendingDeprecationWarning: FileType is deprecated. Simply open files after parsing arguments.
+    type=argparse.FileType("rb"),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_encoder.py::test_special[python-undefined] - cbor2._types.C...
+FAILED tests/test_encoder.py::test_simple_value[python-simple_values0] - Asse...
+FAILED tests/test_encoder.py::test_simple_value[python-simple_values1] - Asse...
+FAILED tests/test_encoder.py::test_simple_value[python-simple_values2] - Asse...
+FAILED tests/test_encoder.py::test_simple_value[python-simple_values3] - Asse...
+FAILED tests/test_encoder.py::test_simple_val_as_key[python] - AssertionError...
+FAILED tests/test_encoder.py::test_custom_tag[python] - cbor2._types.CBOREnco...
+FAILED tests/test_encoder.py::test_default_cyclic[python] - RecursionError: m...
+FAILED tests/test_encoder.py::test_encode_stringrefs_array[python] - cbor2._t...
+FAILED tests/test_encoder.py::test_largest_tag[python] - cbor2._types.CBOREnc...
+10 failed, 719 passed, 8 warnings in 8.01s
