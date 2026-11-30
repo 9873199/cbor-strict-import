@@ -1,8 +1,17 @@
 from typing import Any
 
 from ._decoder import CBORDecoder as CBORDecoder
+from ._decoder import StrictCBORDecoder as StrictCBORDecoder
+from ._decoder import StrictConfig as StrictConfig
+from ._decoder import StrictDecodeConfig as StrictDecodeConfig
+from ._decoder import StrictDecodeLimits as StrictDecodeLimits
+from ._decoder import StrictDecodingConfig as StrictDecodingConfig
+from ._decoder import StrictLimits as StrictLimits
+from ._decoder import StrictLoadConfig as StrictLoadConfig
 from ._decoder import load as load
 from ._decoder import loads as loads
+from ._decoder import strict_load as strict_load
+from ._decoder import strict_loads as strict_loads
 from ._encoder import CBOREncoder as CBOREncoder
 from ._encoder import dump as dump
 from ._encoder import dumps as dumps
@@ -81,3 +90,22 @@ else:
 
     _init_cbor2()
     del _init_cbor2
+
+    # Make the pure-Python decoder raise the same exception classes that are
+    # exposed from cbor2 when the C extension is in use. This matters for the
+    # strict entry points, which deliberately stay on the Python decoder.
+    import _cbor2
+
+    from . import _decoder as _decoder_module
+
+    for name in (
+        "CBORDecodeError",
+        "CBORDecodeValueError",
+        "CBORDecodeEOF",
+        "CBORSimpleValue",
+        "CBORTag",
+        "undefined",
+        "break_marker",
+    ):
+        if hasattr(_cbor2, name):
+            setattr(_decoder_module, name, getattr(_cbor2, name))

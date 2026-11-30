@@ -5,6 +5,16 @@ Version history
 
 This library adheres to `Semantic Versioning <http://semver.org/>`_.
 
+**Unreleased**
+
+- Added opt-in strict decoding through :func:`strict_load` and
+  :func:`strict_loads`, with duplicate/ambiguous map key detection, recursion,
+  container item and cumulative string byte limits, and rejection of shared
+  value references. The strict entry points always use the pure-Python decoder
+- Documented that :func:`load` and :func:`loads` decode only the first CBOR
+  item and ignore trailing data, while the strict entry points reject trailing
+  data by default
+
 **5.6.5** (2024-10-09)
 
 - Published binary wheels for Python 3.13

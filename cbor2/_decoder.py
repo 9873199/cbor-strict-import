@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import re
 import struct
 import sys
@@ -7,7 +8,7 @@ from codecs import getincrementaldecoder
 from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
-from typing import IO, TYPE_CHECKING, Any, TypeVar, cast, overload
+from typing import IO, TYPE_CHECKING, Any, NoReturn, TypeVar, cast, overload
 
 from ._types import (
     CBORDecodeEOF,
@@ -34,6 +35,193 @@ timestamp_re = re.compile(
 )
 incremental_utf8_decoder = getincrementaldecoder("utf-8")
 
+_DEFAULT_MAX_DEPTH = 400
+_DEFAULT_MAX_ITEMS = 10000
+_DEFAULT_MAX_STRING_BYTES = 16 * 1024 * 1024
+
+
+def _validate_limit(name: str, value: int | None) -> None:
+    if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
+        raise ValueError(f"{name} must be a non-negative integer or None")
+
+
+class StrictDecodeConfig:
+    """
+    Limits used by :func:`strict_load` and :func:`strict_loads`.
+
+    The limits are deliberately opt-in: the regular :func:`load` and
+    :func:`loads` functions retain their historical, permissive behaviour.
+    ``None`` disables an individual limit.
+
+    :param max_depth:
+        maximum nesting depth of decoded values below the top-level item (the
+        top-level item is depth 0, its children are depth 1)
+    :param max_items:
+        maximum number of entries in a single array or map (map entries are
+        key/value pairs)
+    :param max_string_bytes:
+        maximum cumulative number of bytes in all CBOR text and byte strings
+    """
+
+    __slots__ = ("max_depth", "max_items", "max_string_bytes")
+
+    def __init__(
+        self,
+        max_depth: int | None = _DEFAULT_MAX_DEPTH,
+        max_items: int | None = _DEFAULT_MAX_ITEMS,
+        max_string_bytes: int | None = _DEFAULT_MAX_STRING_BYTES,
+        *,
+        max_container_items: int | None = None,
+        max_total_string_bytes: int | None = None,
+        max_string_length: int | None = None,
+    ) -> None:
+        if max_container_items is not None:
+            if max_items != _DEFAULT_MAX_ITEMS and max_items != max_container_items:
+                raise ValueError("max_items and max_container_items specify conflicting limits")
+            max_items = max_container_items
+        if max_total_string_bytes is not None:
+            if (
+                max_string_bytes != _DEFAULT_MAX_STRING_BYTES
+                and max_string_bytes != max_total_string_bytes
+            ):
+                raise ValueError(
+                    "max_string_bytes and max_total_string_bytes specify conflicting limits"
+                )
+            max_string_bytes = max_total_string_bytes
+        if max_string_length is not None:
+            if (
+                max_string_bytes != _DEFAULT_MAX_STRING_BYTES
+                and max_string_bytes != max_string_length
+            ):
+                raise ValueError(
+                    "max_string_bytes and max_string_length specify conflicting limits"
+                )
+            max_string_bytes = max_string_length
+
+        _validate_limit("max_depth", max_depth)
+        _validate_limit("max_items", max_items)
+        _validate_limit("max_string_bytes", max_string_bytes)
+        self.max_depth = max_depth
+        self.max_items = max_items
+        self.max_string_bytes = max_string_bytes
+
+    @property
+    def max_container_items(self) -> int | None:
+        """Alias for :attr:`max_items`."""
+        return self.max_items
+
+    @property
+    def max_total_string_bytes(self) -> int | None:
+        """Alias for :attr:`max_string_bytes`."""
+        return self.max_string_bytes
+
+    @property
+    def max_string_length(self) -> int | None:
+        """Alias for :attr:`max_string_bytes`."""
+        return self.max_string_bytes
+
+    def replace(self, **changes: int | None) -> StrictDecodeConfig:
+        """Return a copy of this configuration with the given limits replaced."""
+        values = {
+            "max_depth": self.max_depth,
+            "max_items": self.max_items,
+            "max_string_bytes": self.max_string_bytes,
+        }
+        values.update(changes)
+        return StrictDecodeConfig(**values)
+
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}(max_depth={self.max_depth!r}, "
+            f"max_items={self.max_items!r}, max_string_bytes={self.max_string_bytes!r})"
+        )
+
+
+# Common alternative spellings, kept as aliases so callers do not have to guess
+# what the strict configuration type is called.
+StrictDecodingConfig = StrictDecodeConfig
+StrictDecodeLimits = StrictDecodeConfig
+StrictLimits = StrictDecodeConfig
+StrictConfig = StrictDecodeConfig
+StrictLoadConfig = StrictDecodeConfig
+
+
+def _coerce_strict_config(config: object | None) -> StrictDecodeConfig | None:
+    if config is None:
+        return None
+    if isinstance(config, StrictDecodeConfig):
+        return config
+    if isinstance(config, Mapping):
+        return StrictDecodeConfig(**config)
+    config_object = cast(Any, config)
+    if all(
+        hasattr(config_object, attribute)
+        for attribute in ("max_depth", "max_items", "max_string_bytes")
+    ):
+        return StrictDecodeConfig(
+            config_object.max_depth,
+            config_object.max_items,
+            config_object.max_string_bytes,
+        )
+    raise TypeError("strict configuration must be a StrictDecodeConfig or a mapping")
+
+
+def _make_strict_config(
+    config: object | None = None,
+    limits: object | None = None,
+    *,
+    max_depth: int | None = None,
+    max_items: int | None = None,
+    max_string_bytes: int | None = None,
+    max_container_items: int | None = None,
+    max_total_string_bytes: int | None = None,
+    max_string_length: int | None = None,
+) -> StrictDecodeConfig:
+    if config is not None and limits is not None:
+        raise TypeError("pass either config or limits, not both")
+
+    base = _coerce_strict_config(config if config is not None else limits)
+    if base is None:
+        base = StrictDecodeConfig()
+
+    if (
+        max_items is not None
+        and max_container_items is not None
+        and max_items != max_container_items
+    ):
+        raise ValueError("max_items and max_container_items specify conflicting limits")
+    if (
+        max_string_bytes is not None
+        and max_total_string_bytes is not None
+        and max_string_bytes != max_total_string_bytes
+    ):
+        raise ValueError(
+            "max_string_bytes and max_total_string_bytes specify conflicting limits"
+        )
+    if (
+        max_string_bytes is not None
+        and max_string_length is not None
+        and max_string_bytes != max_string_length
+    ):
+        raise ValueError(
+            "max_string_bytes and max_string_length specify conflicting limits"
+        )
+
+    if max_depth is not None:
+        base = base.replace(max_depth=max_depth)
+    if max_items is not None:
+        base = base.replace(max_items=max_items)
+    elif max_container_items is not None:
+        base = base.replace(max_items=max_container_items)
+    if max_string_bytes is not None:
+        base = base.replace(max_string_bytes=max_string_bytes)
+    elif max_total_string_bytes is not None:
+        base = base.replace(max_string_bytes=max_total_string_bytes)
+    elif max_string_length is not None:
+        base = base.replace(max_string_bytes=max_string_length)
+
+    return base
+
 
 class CBORDecoder:
     """
@@ -50,15 +238,19 @@ class CBORDecoder:
     """
 
     __slots__ = (
-        "_tag_hook",
-        "_object_hook",
-        "_share_index",
-        "_shareables",
+        "_depth",
         "_fp",
         "_fp_read",
         "_immutable",
+        "_object_hook",
+        "_share_index",
+        "_shareables",
         "_str_errors",
+        "_strict",
+        "_strict_failed",
+        "_string_bytes",
         "_stringref_namespace",
+        "_tag_hook",
     )
 
     _fp: IO[bytes]
@@ -70,6 +262,7 @@ class CBORDecoder:
         tag_hook: Callable[[CBORDecoder, CBORTag], Any] | None = None,
         object_hook: Callable[[CBORDecoder, dict[Any, Any]], Any] | None = None,
         str_errors: Literal["strict", "error", "replace"] = "strict",
+        strict: StrictDecodeConfig | bool | None = None,
     ):
         """
         :param fp:
@@ -88,6 +281,12 @@ class CBORDecoder:
         :param str_errors:
             determines how to handle unicode decoding errors (see the `Error Handlers`_
             section in the standard library documentation for details)
+        :param strict:
+            an optional :class:`StrictDecodeConfig` (or ``True`` to use its
+            defaults). When enabled, the decoder rejects duplicate map keys,
+            unstable (for example NaN) keys, shared value references, and any
+            input which exceeds the configured depth, container item or string
+            byte limits.
 
         .. _Error Handlers: https://docs.python.org/3/library/codecs.html#error-handlers
 
@@ -100,6 +299,16 @@ class CBORDecoder:
         self._shareables: list[object] = []
         self._stringref_namespace: list[str | bytes] | None = None
         self._immutable = False
+        if strict is True:
+            strict = StrictDecodeConfig()
+        elif strict is False:
+            strict = None
+
+        strict_config = _coerce_strict_config(strict)
+        self._strict = strict_config
+        self._depth = -1
+        self._string_bytes = 0
+        self._strict_failed = False
 
     @property
     def immutable(self) -> bool:
@@ -191,6 +400,150 @@ class CBORDecoder:
             if is_referenced:
                 self._stringref_namespace.append(string)
 
+    def _strict_check(self) -> None:
+        if self._strict is not None and self._strict_failed:
+            raise CBORDecodeValueError("strict decoding has already failed")
+
+    def _strict_fail(self, message: str) -> NoReturn:
+        self._strict_failed = True
+        raise CBORDecodeValueError(message)
+
+    def _strict_reserve_string_bytes(self, length: int, kind: str) -> None:
+        strict = self._strict
+        if strict is None:
+            return
+
+        if strict.max_string_bytes is not None:
+            total = self._string_bytes + length
+            if total > strict.max_string_bytes:
+                self._strict_fail(
+                    f"cumulative {kind} length exceeds the configured limit "
+                    f"({total} > {strict.max_string_bytes})"
+                )
+            self._string_bytes = total
+        else:
+            self._string_bytes += length
+
+    def _strict_check_container_length(self, length: int, kind: str) -> None:
+        strict = self._strict
+        if (
+            strict is not None
+            and strict.max_items is not None
+            and length > strict.max_items
+        ):
+            self._strict_fail(
+                f"{kind} contains {length} items, exceeding the configured limit "
+                f"of {strict.max_items}"
+            )
+
+    def _strict_check_container_item(self, count: int, kind: str) -> None:
+        strict = self._strict
+        if (
+            strict is not None
+            and strict.max_items is not None
+            and count >= strict.max_items
+        ):
+            self._strict_fail(
+                f"{kind} contains more than the configured limit of "
+                f"{strict.max_items} items"
+            )
+
+    def _strict_check_key(self, key: Any) -> None:
+        """
+        Reject map keys which cannot be compared and hashed deterministically.
+
+        In particular, NaN makes a key unequal to itself, so a mapping lookup
+        can neither reliably find nor reject a repeated key. Containers are
+        inspected recursively because they may carry a NaN deep inside while
+        still being hashable.
+        """
+        if self._strict is None:
+            return
+
+        stack = [key]
+        seen: set[int] = set()
+        while stack:
+            item = stack.pop()
+            item_id = id(item)
+            if item_id in seen:
+                continue
+            seen.add(item_id)
+
+            if isinstance(item, float):
+                if math.isnan(item):
+                    self._strict_fail("NaN map keys are not allowed in strict decoding")
+                continue
+
+            if type(item).__module__ == "decimal" and type(item).__name__ == "Decimal":
+                try:
+                    is_nan = item.is_nan()
+                except Exception as exc:  # noqa: BLE001
+                    self._strict_fail(f"map key cannot be compared stably: {exc!r}")
+
+                if is_nan:
+                    self._strict_fail("NaN map keys are not allowed in strict decoding")
+                continue
+
+            if isinstance(item, tuple):
+                stack.extend(item)
+                continue
+
+            if isinstance(item, frozenset):
+                stack.extend(item)
+                continue
+
+            if isinstance(item, FrozenDict):
+                stack.extend(item.keys())
+                stack.extend(item.values())
+                continue
+
+            if isinstance(item, CBORTag):
+                stack.append(item.value)
+                continue
+
+            try:
+                unstable = item != item  # noqa: PLR0124
+            except Exception as exc:  # noqa: BLE001
+                self._strict_fail(f"map key cannot be compared stably: {exc!r}")
+
+            if unstable:
+                self._strict_fail("map key cannot be compared stably in strict decoding")
+
+    def _strict_prepare_map_key(self, dictionary: dict[Any, Any], key: Any) -> None:
+        if self._strict is None:
+            return
+
+        self._strict_check_key(key)
+        try:
+            duplicate = key in dictionary
+        except Exception as exc:  # noqa: BLE001
+            self._strict_fail(f"map key cannot be compared stably: {exc!r}")
+
+        if duplicate:
+            self._strict_fail(f"duplicate map key {key!r}")
+
+    def _strict_insert_map_item(
+        self, dictionary: dict[Any, Any], key: Any, value: Any
+    ) -> None:
+        if self._strict is None:
+            dictionary[key] = value
+            return
+
+        previous_length = len(dictionary)
+        dictionary[key] = value
+        if len(dictionary) != previous_length + 1:
+            self._strict_fail("map key did not compare stably")
+
+    def _strict_check_trailing(self, fp: IO[bytes], entrypoint: str) -> None:
+        if self._strict is None:
+            return
+
+        trailing = fp.read(1)
+        if trailing:
+            self._strict_fail(
+                f"{entrypoint} does not allow trailing data after the first CBOR item"
+            )
+
     def read(self, amount: int) -> bytes:
         """
         Read bytes from the data stream.
@@ -207,6 +560,16 @@ class CBORDecoder:
         return data
 
     def _decode(self, immutable: bool = False, unshared: bool = False) -> Any:
+        strict = self._strict
+        if strict is not None:
+            self._strict_check()
+            self._depth += 1
+            if strict.max_depth is not None and self._depth > strict.max_depth:
+                self._depth -= 1
+                self._strict_fail(
+                    f"maximum CBOR nesting depth of {strict.max_depth} exceeded"
+                )
+
         if immutable:
             old_immutable = self._immutable
             self._immutable = True
@@ -219,11 +582,17 @@ class CBORDecoder:
             subtype = initial_byte & 31
             decoder = major_decoders[major_type]
             return decoder(self, subtype)
+        except BaseException:
+            if strict is not None:
+                self._strict_failed = True
+            raise
         finally:
             if immutable:
                 self._immutable = old_immutable
             if unshared:
                 self._share_index = old_index
+            if strict is not None:
+                self._depth -= 1
 
     def decode(self) -> object:
         """
@@ -242,12 +611,17 @@ class CBORDecoder:
         object needs to be decoded separately from the rest but while still
         taking advantage of the shared value registry.
         """
+        self._strict_check()
         with BytesIO(buf) as fp:
             old_fp = self.fp
             self.fp = fp
-            retval = self._decode()
-            self.fp = old_fp
-            return retval
+            try:
+                retval = self._decode()
+                if self._strict is not None:
+                    self._strict_check_trailing(fp, "decode_from_bytes")
+                return retval
+            finally:
+                self.fp = old_fp
 
     @overload
     def _decode_length(self, subtype: int) -> int: ...
@@ -296,6 +670,7 @@ class CBORDecoder:
                         raise CBORDecodeValueError(
                             f"invalid length for indefinite bytestring chunk 0x{length:x}"
                         )
+                    self._strict_reserve_string_bytes(length, "bytestring")
                     value = self.read(length)
                     buf.append(value)
                 else:
@@ -303,6 +678,7 @@ class CBORDecoder:
                         "non-bytestring found in indefinite length bytestring"
                     )
         else:
+            self._strict_reserve_string_bytes(length, "bytestring")
             if length > sys.maxsize:
                 raise CBORDecodeValueError(f"invalid length for bytestring 0x{length:x}")
             elif length <= 65536:
@@ -353,6 +729,7 @@ class CBORDecoder:
                             f"invalid length for indefinite string chunk 0x{length:x}"
                         )
 
+                    self._strict_reserve_string_bytes(length, "string")
                     try:
                         value = self.read(length).decode("utf-8", self._str_errors)
                     except UnicodeDecodeError as exc:
@@ -362,6 +739,7 @@ class CBORDecoder:
                 else:
                     raise CBORDecodeValueError("non-string found in indefinite length string")
         else:
+            self._strict_reserve_string_bytes(length, "string")
             if length > sys.maxsize:
                 raise CBORDecodeValueError(f"invalid length for string 0x{length:x}")
 
@@ -397,13 +775,17 @@ class CBORDecoder:
             items: list[Any] = []
             if not self._immutable:
                 self.set_shareable(items)
+            count = 0
             while True:
                 value = self._decode()
                 if value is break_marker:
                     break
                 else:
+                    self._strict_check_container_item(count, "array")
                     items.append(value)
+                    count += 1
         else:
+            self._strict_check_container_length(length, "array")
             if length > sys.maxsize:
                 raise CBORDecodeValueError(f"invalid length for array 0x{length:x}")
 
@@ -428,21 +810,31 @@ class CBORDecoder:
             # Indefinite length
             dictionary: dict[Any, Any] = {}
             self.set_shareable(dictionary)
+            count = 0
             while True:
                 key = self._decode(immutable=True, unshared=True)
                 if key is break_marker:
                     break
                 else:
-                    dictionary[key] = self._decode(unshared=True)
+                    self._strict_check_container_item(count, "map")
+                    self._strict_prepare_map_key(dictionary, key)
+                    value = self._decode(unshared=True)
+                    self._strict_insert_map_item(dictionary, key, value)
+                    count += 1
         else:
+            self._strict_check_container_length(length, "map")
             dictionary = {}
             self.set_shareable(dictionary)
             for _ in range(length):
                 key = self._decode(immutable=True, unshared=True)
-                dictionary[key] = self._decode(unshared=True)
+                self._strict_prepare_map_key(dictionary, key)
+                value = self._decode(unshared=True)
+                self._strict_insert_map_item(dictionary, key, value)
 
         if self._object_hook:
+            self._strict_check()
             dictionary = self._object_hook(self, dictionary)
+            self._strict_check()
             self.set_shareable(dictionary)
         elif self._immutable:
             frozen_dict = FrozenDict(dictionary)
@@ -454,6 +846,11 @@ class CBORDecoder:
     def decode_semantic(self, subtype: int) -> Any:
         # Major tag 6
         tagnum = self._decode_length(subtype)
+        if self._strict is not None and tagnum in (28, 29):
+            self._strict_fail(
+                "shared value references are not allowed in strict decoding"
+            )
+
         if semantic_decoder := semantic_decoders.get(tagnum):
             return semantic_decoder(self)
 
@@ -461,7 +858,9 @@ class CBORDecoder:
         self.set_shareable(tag)
         tag.value = self._decode(unshared=True)
         if self._tag_hook:
+            self._strict_check()
             tag = self._tag_hook(self, tag)
+            self._strict_check()
 
         return self.set_shareable(tag)
 
@@ -602,6 +1001,11 @@ class CBORDecoder:
 
     def decode_shareable(self) -> object:
         # Semantic tag 28
+        if self._strict is not None:
+            self._strict_fail(
+                "shared value references are not allowed in strict decoding"
+            )
+
         old_index = self._share_index
         self._share_index = len(self._shareables)
         self._shareables.append(None)
@@ -612,6 +1016,11 @@ class CBORDecoder:
 
     def decode_sharedref(self) -> Any:
         # Semantic tag 29
+        if self._strict is not None:
+            self._strict_fail(
+                "shared value references are not allowed in strict decoding"
+            )
+
         value = self._decode(unshared=True)
         try:
             shared = self._shareables[value]
@@ -784,6 +1193,53 @@ semantic_decoders: dict[int, Callable[[CBORDecoder], Any]] = {
 }
 
 
+class StrictCBORDecoder(CBORDecoder):
+    """
+    Pure-Python CBOR decoder with the strict ambiguity checks enabled.
+
+    This class deliberately inherits from the Python :class:`CBORDecoder`
+    directly. It is never replaced by the optional C extension, so callers can
+    rely on these checks being applied regardless of how ``cbor2`` itself was
+    imported.
+    """
+
+    __slots__ = ()
+
+    def __init__(
+        self,
+        fp: IO[bytes],
+        tag_hook: Callable[[CBORDecoder, CBORTag], Any] | None = None,
+        object_hook: Callable[[CBORDecoder, dict[Any, Any]], Any] | None = None,
+        str_errors: Literal["strict", "error", "replace"] = "strict",
+        *,
+        config: object | None = None,
+        limits: object | None = None,
+        max_depth: int | None = None,
+        max_items: int | None = None,
+        max_string_bytes: int | None = None,
+        max_container_items: int | None = None,
+        max_total_string_bytes: int | None = None,
+        max_string_length: int | None = None,
+    ) -> None:
+        strict_config = _make_strict_config(
+            config,
+            limits,
+            max_depth=max_depth,
+            max_items=max_items,
+            max_string_bytes=max_string_bytes,
+            max_container_items=max_container_items,
+            max_total_string_bytes=max_total_string_bytes,
+            max_string_length=max_string_length,
+        )
+        super().__init__(
+            fp,
+            tag_hook=tag_hook,
+            object_hook=object_hook,
+            str_errors=str_errors,
+            strict=strict_config,
+        )
+
+
 def loads(
     s: bytes | bytearray | memoryview,
     tag_hook: Callable[[CBORDecoder, CBORTag], Any] | None = None,
@@ -809,6 +1265,11 @@ def loads(
         section in the standard library documentation for details)
     :return:
         the deserialized object
+
+    .. note::
+        This function decodes exactly one CBOR item. Any trailing bytes are not
+        consumed and are silently ignored; they are **not** decoded as a second
+        object. Use :func:`strict_loads` to reject trailing data.
 
     .. _Error Handlers: https://docs.python.org/3/library/codecs.html#error-handlers
 
@@ -845,9 +1306,143 @@ def load(
     :return:
         the deserialized object
 
+    .. note::
+        This function decodes exactly one CBOR item. Any trailing bytes remain
+        unread and are silently ignored; they are **not** decoded as a second
+        object. Use :func:`strict_load` to reject trailing data.
+
     .. _Error Handlers: https://docs.python.org/3/library/codecs.html#error-handlers
 
     """
     return CBORDecoder(
         fp, tag_hook=tag_hook, object_hook=object_hook, str_errors=str_errors
     ).decode()
+
+
+def strict_loads(
+    s: bytes | bytearray | memoryview,
+    tag_hook: Callable[[CBORDecoder, CBORTag], Any] | None = None,
+    object_hook: Callable[[CBORDecoder, dict[Any, Any]], Any] | None = None,
+    str_errors: Literal["strict", "error", "replace"] = "strict",
+    *,
+    config: object | None = None,
+    limits: object | None = None,
+    max_depth: int | None = None,
+    max_items: int | None = None,
+    max_string_bytes: int | None = None,
+    max_container_items: int | None = None,
+    max_total_string_bytes: int | None = None,
+    max_string_length: int | None = None,
+    allow_trailing: bool = False,
+) -> Any:
+    """
+    Deserialize one object from a bytestring using strict decoding rules.
+
+    This function always uses the pure-Python decoder, even when the optional C
+    extension is installed. In addition to the regular decode errors, it raises
+    :exc:`CBORDecodeValueError` when:
+
+    * a map would overwrite a key already present in that map, including keys
+      which compare equal in Python (e.g. ``1``, ``True`` and ``1.0``);
+    * a map key cannot be compared stably (for example a NaN float);
+    * a shared value reference (tags 28 and 29) is encountered;
+    * the configured depth, per-container item count, or cumulative string
+      byte limit is exceeded;
+    * data remains after the first CBOR item (unless ``allow_trailing=True``).
+
+    Declared string, byte-string, array and map lengths are checked against the
+    corresponding budget before any buffer is allocated or the stream is read.
+
+    ``config`` (or its alias ``limits``) may be a :class:`StrictDecodeConfig`.
+    Individual limits can also be overridden with keyword arguments.
+
+    .. note::
+        Unlike :func:`loads`, this function does **not** silently ignore a
+        second CBOR item in the input.
+    """
+    if (
+        config is None
+        and limits is None
+        and isinstance(tag_hook, (StrictDecodeConfig, Mapping))
+    ):
+        config = tag_hook
+        tag_hook = None
+
+    strict_config = _make_strict_config(
+        config,
+        limits,
+        max_depth=max_depth,
+        max_items=max_items,
+        max_string_bytes=max_string_bytes,
+        max_container_items=max_container_items,
+        max_total_string_bytes=max_total_string_bytes,
+        max_string_length=max_string_length,
+    )
+    with BytesIO(s) as fp:
+        decoder = StrictCBORDecoder(
+            fp,
+            tag_hook=tag_hook,
+            object_hook=object_hook,
+            str_errors=str_errors,
+            config=strict_config,
+        )
+        value = decoder.decode()
+        if not allow_trailing:
+            decoder._strict_check_trailing(fp, "strict_loads")
+        return value
+
+
+def strict_load(
+    fp: IO[bytes],
+    tag_hook: Callable[[CBORDecoder, CBORTag], Any] | None = None,
+    object_hook: Callable[[CBORDecoder, dict[Any, Any]], Any] | None = None,
+    str_errors: Literal["strict", "error", "replace"] = "strict",
+    *,
+    config: object | None = None,
+    limits: object | None = None,
+    max_depth: int | None = None,
+    max_items: int | None = None,
+    max_string_bytes: int | None = None,
+    max_container_items: int | None = None,
+    max_total_string_bytes: int | None = None,
+    max_string_length: int | None = None,
+    allow_trailing: bool = False,
+) -> Any:
+    """
+    Deserialize one object from an open file using strict decoding rules.
+
+    This function always uses the pure-Python decoder. See :func:`strict_loads`
+    for the strict checks and limit arguments.
+
+    Unlike :func:`load`, this function reads (and rejects) trailing data after
+    the first CBOR item unless ``allow_trailing=True`` is passed.
+    """
+    if (
+        config is None
+        and limits is None
+        and isinstance(tag_hook, (StrictDecodeConfig, Mapping))
+    ):
+        config = tag_hook
+        tag_hook = None
+
+    strict_config = _make_strict_config(
+        config,
+        limits,
+        max_depth=max_depth,
+        max_items=max_items,
+        max_string_bytes=max_string_bytes,
+        max_container_items=max_container_items,
+        max_total_string_bytes=max_total_string_bytes,
+        max_string_length=max_string_length,
+    )
+    decoder = StrictCBORDecoder(
+        fp,
+        tag_hook=tag_hook,
+        object_hook=object_hook,
+        str_errors=str_errors,
+        config=strict_config,
+    )
+    value = decoder.decode()
+    if not allow_trailing:
+        decoder._strict_check_trailing(fp, "strict_load")
+    return value

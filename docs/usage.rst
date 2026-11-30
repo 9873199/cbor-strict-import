@@ -23,6 +23,58 @@ Serializing and deserializing with cbor2 is pretty straightforward::
 
 Some data types, however, require extra considerations, as detailed below.
 
+Strict decoding
+---------------
+
+Signed or otherwise security-sensitive CBOR needs to be rejected when the wire
+encoding could have more than one meaning. The :func:`strict_loads` and
+:func:`strict_load` entry points enable a stricter decoder while leaving the
+regular :func:`loads` and :func:`load` functions compatible with their previous
+behaviour::
+
+    from cbor2 import strict_loads, StrictDecodeConfig
+
+    config = StrictDecodeConfig(
+        max_depth=32,
+        max_items=1000,
+        max_string_bytes=1024 * 1024,
+    )
+    value = strict_loads(payload, config=config)
+
+The strict decoder rejects:
+
+* a map entry which would overwrite an earlier key, including keys that compare
+  equal in Python such as ``1``, ``True`` and ``1.0``;
+* map keys which cannot be compared stably, such as NaN;
+* shared value references (CBOR tags 28 and 29), so aliases and cycles are not
+  produced;
+* nesting deeper than ``max_depth``, more than ``max_items`` entries in a
+  single array or map, or more than ``max_string_bytes`` cumulative bytes in
+  text and byte strings.
+
+Declared string, byte-string, array and map lengths are checked against the
+limits before any corresponding buffer is allocated or stream data is read.
+The individual limits can also be supplied directly as keyword arguments, for
+example ``strict_loads(payload, max_depth=32)``.
+
+The strict entry points always use the pure-Python decoder, even when the
+optional C extension is installed. Custom ``object_hook`` and ``tag_hook``
+callbacks are only invoked after the container they receive has passed all
+strict checks. They cannot use ``decode_from_bytes()`` to obtain data that is
+excluded from the configured budgets.
+
+Trailing data
+-------------
+
+The regular :func:`loads` and :func:`load` functions decode exactly **one**
+CBOR item. Any bytes following that item are not consumed and are ignored;
+they are not decoded as a second object. This is retained for backwards
+compatibility. The strict :func:`strict_loads` and :func:`strict_load`
+functions instead reject trailing data by default, so a second object cannot
+be silently swallowed. Pass ``allow_trailing=True`` if a caller explicitly
+wants the historical single-item behaviour while retaining the other strict
+checks.
+
 Date/time handling
 ------------------
 
