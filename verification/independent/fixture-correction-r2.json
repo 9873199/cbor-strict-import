@@ -1,0 +1,5 @@
+{
+  "prior_false_failures": "Tag 100 is a standard epoch-date tag, not an unknown hook tag. Revised fixture uses unassigned 60000.",
+  "source_changed": false,
+  "native_build_correction": "source-only frozen replay has no Git metadata; provide package version metadata for build only."
+}

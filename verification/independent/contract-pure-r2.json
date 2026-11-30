@@ -1,0 +1,126 @@
+{
+  "mode": "pure",
+  "native_extension": null,
+  "results": [
+    {
+      "name": "duplicate-or-unstable-a201000101",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a20100f501",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a20100f93c0001",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a20100180101",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a2616100616101",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a2810100810101",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a181f97e0000",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a1f97e0000",
+      "passed": true
+    },
+    {
+      "name": "duplicate-or-unstable-a16161a201000101",
+      "passed": true
+    },
+    {
+      "name": "shared-d81c80",
+      "passed": true
+    },
+    {
+      "name": "shared-d81c81d81d00",
+      "passed": true
+    },
+    {
+      "name": "shared-d81d00",
+      "passed": true
+    },
+    {
+      "name": "valid-map",
+      "passed": true
+    },
+    {
+      "name": "valid-empty",
+      "passed": true
+    },
+    {
+      "name": "valid-indefinite",
+      "passed": true
+    },
+    {
+      "name": "byte-budget-boundary",
+      "passed": true
+    },
+    {
+      "name": "byte-budget-over",
+      "passed": true
+    },
+    {
+      "name": "depth-over",
+      "passed": true
+    },
+    {
+      "name": "depth-boundary",
+      "passed": true
+    },
+    {
+      "name": "items-over",
+      "passed": true
+    },
+    {
+      "name": "huge-declared-string",
+      "passed": true
+    },
+    {
+      "name": "huge-declared-array",
+      "passed": true
+    },
+    {
+      "name": "truncation",
+      "passed": true
+    },
+    {
+      "name": "trailing-default",
+      "passed": true
+    },
+    {
+      "name": "trailing-allowed",
+      "passed": true
+    },
+    {
+      "name": "stream-legacy-compatibility",
+      "passed": true
+    },
+    {
+      "name": "duplicate-rejected-before-own-hook",
+      "passed": true
+    },
+    {
+      "name": "reentrant-byte-budget",
+      "passed": true
+    },
+    {
+      "name": "reentrant-failure-latch",
+      "passed": true
+    },
+    {
+      "name": "reentrant-positive",
+      "passed": true
+    }
+  ]
+}
