@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "D:\\hc\\userFeedback\\cache\\security-new15-20261128-r1\\environments\\cbor2\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-o",
+    "addopts=",
+    "--disable-socket",
+    "-o",
+    "cache_dir=D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12847\\independent\\initial-native-control\\cache",
+    "--basetemp=D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12847\\independent\\initial-native-control\\tmp",
+    "--junitxml=D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12847\\independent\\initial-native-control\\results.xml"
+  ],
+  "cwd": "D:\\hc\\userFeedback\\cache\\complete-selected21-20261201-r1\\evaluation\\12847\\independent\\initial-native-control\\source",
+  "exit_code": 0
+}

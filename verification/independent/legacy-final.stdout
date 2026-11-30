@@ -1,0 +1,1 @@
+[{"input": "f7", "round_trip": null, "error": "CBOREncodeTypeError", "passed": false}, {"input": "e0", "round_trip": "8100", "error": null, "passed": false}, {"input": "d917706548656c6c6f", "round_trip": null, "error": "CBOREncodeTypeError", "passed": false}]

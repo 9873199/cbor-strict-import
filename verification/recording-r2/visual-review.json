@@ -1,0 +1,4 @@
+{
+  "accepted": false,
+  "reason": "Encoder deprecation warning says cbor2.encoder; prior filter covered cbor.encoder only. Original clip preserved, no product change."
+}
